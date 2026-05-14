@@ -1,0 +1,105 @@
+<html>
+<head>
+  <title>Nota Oling App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+    .container {
+      width: 80%;
+      margin: 40px auto;
+      padding: 20px;
+      background-color: #f0f0f0;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    .header {
+      background-color: #333;
+      color: #fff;
+      padding: 10px;
+      text-align: center;
+    }
+    .form {
+      margin-top: 20px;
+    }
+    .form label {
+      display: block;
+      margin-bottom: 10px;
+    }
+    .form input {
+      width: 100%;
+      height: 40px;
+      padding: 10px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+    }
+    .form textarea {
+      width: 100%;
+      height: 100px;
+      padding: 10px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+    }
+    .form button {
+      width: 100%;
+      height: 40px;
+      background-color: #333;
+      color: #fff;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .notes {
+      margin-top: 20px;
+    }
+    .note {
+      background-color: #fff;
+      padding: 10px;
+      border: 1px solid #ddd;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Nota Oling App</h1>
+    </div>
+    <div class="form">
+      <label for="title">Sarlavha:</label>
+      <input type="text" id="title" placeholder="Sarlavha">
+      <label for="note">Nota:</label>
+      <textarea id="note" placeholder="Nota"></textarea>
+      <button id="save-note">Nota saqlash</button>
+    </div>
+    <div class="notes" id="notes">
+    </div>
+  </div>
+  <script>
+    const notes = [];
+    const notesDiv = document.getElementById('notes');
+    const saveNoteButton = document.getElementById('save-note');
+    const titleInput = document.getElementById('title');
+    const noteInput = document.getElementById('note');
+    saveNoteButton.addEventListener('click', () => {
+      const title = titleInput.value;
+      const note = noteInput.value;
+      notes.push({ title, note });
+      titleInput.value = '';
+      noteInput.value = '';
+      renderNotes();
+    });
+    function renderNotes() {
+      notesDiv.innerHTML = '';
+      notes.forEach((note, index) => {
+        const noteDiv = document.createElement('div');
+        noteDiv.classList.add('note');
+        noteDiv.innerHTML = `<h2>${note.title}</h2><p>${note.note}</p>`;
+        notesDiv.appendChild(noteDiv);
+      });
+    }
+  </script>
+</body>
+</html>
